@@ -1,123 +1,157 @@
-# LUXE Hair — Premium Hair E-Commerce Website
+# LUXE Hair — E-Commerce Website
 
-A fully responsive, multi-page e-commerce website for a premium hair extensions and wig brand, built from scratch with vanilla HTML, CSS, and JavaScript (ES6+). No frameworks, no build tools, no backend — every feature (cart, accounts, checkout, admin dashboard) runs entirely in the browser.
+A responsive, multi-page hair e-commerce frontend built with **HTML5, CSS3, and vanilla JavaScript**. LUXE Hair demonstrates how core frontend technologies can be used to build an interactive shopping experience, from browsing products to managing a simulated checkout flow.
 
-Built as a capstone project to solidify core JavaScript fundamentals (DOM manipulation, array methods, events, localStorage, ES6 modules) before moving on to React.
+This project was built to practise JavaScript, DOM manipulation, browser storage, form validation, and modular frontend development.
 
----
+## Project Overview
 
-## Overview
+LUXE Hair is a hair-product storefront concept featuring product discovery, shopping cart functionality, customer account flows, and a browser-based admin dashboard.
 
-LUXE Hair is a storefront for hair bundles, wigs, closures, and hair care products. Customers can browse, search, filter, and sort products, create an account, build a cart, and check out through a multi-step flow with live validation and a calculated delivery fee. Store owners get a password-protected admin dashboard to view orders and messages, reply by email, and add new products with an uploaded image — all without touching a single line of code.
-
----
+The application runs entirely in the browser. It does not currently use a backend, database, or real payment gateway.
 
 ## Features
 
-**Storefront**
-- Responsive product grid with live search, category filter, price-range filter, and sort (price/name)
-- Product detail pages with a quantity stepper, stock status, and related products
-- Dark mode with a persistent preference, applied consistently across every page
-- Slide-down mobile navigation menu with an animated hamburger-to-X icon
+### Storefront
+- Responsive, multi-page website layout.
+- Product catalogue with search, category filtering, price filtering, and sorting.
+- Individual product detail pages.
+- Product stock indicators and related product recommendations.
+- Dark mode with a saved theme preference.
+- Mobile navigation with an interactive hamburger menu.
 
-**Cart & Checkout**
-- Cart persisted in `localStorage` — survives page reloads and navigation
-- Checkout with real-time field validation (styled inline errors, not browser defaults)
-- Delivery fee calculated from the typed city
-- Payment method switcher (Card / Bank Transfer / Pay on Delivery) with input auto-formatting
-- An order review step before the order is actually placed
+### Shopping Cart
+- Add products to the cart.
+- Increase or decrease product quantities.
+- Remove products from the cart.
+- Automatically calculate item subtotals and cart totals.
+- Preserve cart data using browser local storage.
 
-**Accounts**
-- Register / Login with saved user data in `localStorage`
-- Checkout is gated behind login — guests are redirected to sign in first, then returned to checkout
-- "My Orders" page showing a logged-in customer's own order history only
+### Checkout Experience
+- Shipping information form with input validation.
+- Payment method selection interface.
+- Dynamic payment-method fields.
+- Order summary and review step.
+- Simulated order confirmation with a generated order reference.
 
-**Admin Dashboard**
-- Password-protected login
-- Orders tab — view full order details, reply to the customer by email, mark handled, delete
-- Messages tab — same workflow for contact-form submissions
-- Products tab — add a new product (with drag-and-drop or click-to-upload image) that immediately appears store-wide, or delete one you've added
+**Note:** Checkout is a frontend demonstration. No actual payment is processed.
 
----
+### Customer Account Interface
+- Customer registration and login interfaces.
+- Basic form validation.
+- Login-required checkout flow.
+- Customer order history page.
 
-## Built With
+### Admin Dashboard
+- Browser-based admin access screen.
+- Overview of stored orders, messages, revenue, and products.
+- View and manage demo orders.
+- Mark orders and messages as handled.
+- Delete stored orders, messages, and custom products.
+- Add products with image upload and preview.
+- Reply to customers through the device's default email application.
 
-- **HTML5** — semantic markup across 10 pages
-- **CSS3** — custom properties (design tokens), Flexbox, CSS Grid, mobile-first responsive breakpoints
-- **JavaScript (ES6+)** — arrow functions, ES6 modules, array methods (`map`, `filter`, `reduce`, `find`, `some`, `every`), `localStorage`/`sessionStorage`, `FileReader`, event delegation
-- **Font Awesome** — icon set (via CDN)
+## Technologies Used
 
----
+- **HTML5** — page structure and semantic markup.
+- **CSS3** — responsive layouts, styling, Flexbox, CSS Grid, and custom properties.
+- **JavaScript (ES6+)** — DOM manipulation, event handling, array methods, and modular JavaScript.
+- **localStorage** — browser-based storage for demo application data.
+- **sessionStorage** — temporary browser session data.
+- **FileReader API** — reading uploaded product images for previews and demo storage.
+- **Font Awesome** — interface icons.
 
-## File Structure
+## Project Structure
 
-```
-LUXE HAIR WEBSITE/
-├── index.html            Home
-├── shop.html              Shop (product grid, search/filter/sort)
-├── product.html             Product detail
-├── cart.html                  Cart
-├── checkout.html                Checkout (validation, delivery fee, review step)
-├── about.html                     About & Contact
-├── login.html                       Login
-├── register.html                      Register
-├── my-orders.html                       Customer order history
-├── admin.html                             Admin dashboard
+```text
+luxe-hair-ecommerce/
+│
+├── index.html
+├── shop.html
+├── product.html
+├── cart.html
+├── checkout.html
+├── about.html
+├── login.html
+├── register.html
+├── my-orders.html
+├── admin.html
 │
 ├── css/
-│   └── one stylesheet per page (self-contained, each includes
-│       its own copy of shared nav/footer/variable rules)
+│   └── Page-specific stylesheets
 │
-└── js/
-    ├── script.js          Shared: dark mode, hamburger menu, account nav, cart badge
-    ├── products.js        The original product catalog (source of truth)
-    ├── product-store.js   Merges products.js with any admin-added products
-    └── one script per page handling that page's own logic
+├── js/
+│   ├── script.js
+│   ├── products.js
+│   ├── product-store.js
+│   └── Page-specific JavaScript modules
+│
+└── README.md
 ```
 
----
+## Getting Started
 
-## Setup
+You can run this project locally without installing a framework or build tool.
 
-No installation, no dependencies, no build step.
+1. Clone the repository:
 
-1. Clone or download this repository
-2. Open the folder in VS Code (or any editor)
-3. Run it with a local server — the **Live Server** VS Code extension is the easiest way, since the JavaScript uses ES6 modules (`import`/`export`), which most browsers block when opening an HTML file directly (`file://`) instead of through a server
-4. Open `index.html` through Live Server
+   ```bash
+   git clone https://github.com/CDS-hub01/luxe-hair-ecommerce.git
+   ```
 
----
+2. Open the project folder in your code editor.
 
-## Usage
+3. Run the project using a local development server, such as the **Live Server** extension in Visual Studio Code.
 
-- **Shopping:** browse from Home or Shop, use the search/filter/sort controls, click into any product for details, add to cart
-- **Checking out:** add items to cart → "Proceed to Checkout" → log in or register if you haven't already → fill shipping details and payment method → review → confirm
-- **Admin access:** go to `admin.html`, log in with the password `luxe2026` (change this in `admin.js` before using this in any real context)
+4. Open `index.html` through the local server.
 
----
+A local server is recommended because the project uses JavaScript ES modules.
 
-## Customization
+## Demo Usage
 
-- **Colors:** every color is a CSS custom property defined at the top of each stylesheet (`--color-primary`, `--color-bg`, etc.) — change the value once per file to re-theme that page
-- **Products:** edit the array in `js/products.js` directly, or use the admin dashboard's Products tab to add new ones without touching code
-- **Admin password:** change the `ADMIN_PASSWORD` constant at the top of `admin.js`
-- **Delivery fee logic:** adjust the city list and rates inside `calculateDeliveryFee()` in `checkout.js`
+- Visit the home page and browse the product catalogue.
+- Use the search, filtering, and sorting controls.
+- Open a product page and add an item to your cart.
+- Update quantities or remove items from the cart.
+- Continue to checkout and explore the order review flow.
+- Create a demo customer account to explore the account features.
+- Open `admin.html` to explore the demonstration admin dashboard.
 
----
+The application stores its demo data in the browser. Clearing browser storage may remove saved accounts, cart contents, orders, messages, and custom products.
 
-## Known Limitations
+## Important Limitations
 
-This project has no backend or database by design — it's a front-end learning project. A few things are intentionally simplified, and worth knowing before treating this as production-ready:
+LUXE Hair is a **frontend portfolio project**, not a production-ready e-commerce system.
 
-- **No real payment processing.** The checkout form collects payment details for realism but never sends them anywhere — nothing is actually charged.
-- **No real email sending.** "Reply via Email" opens the browser's default mail app with a pre-filled message; it doesn't send anything automatically.
-- **Data lives in `localStorage`, per browser.** Accounts, orders, messages, and admin-added products only exist on the device/browser they were created on — they don't sync across devices and aren't stored in any real database.
-- **Passwords are stored in plain text** in `localStorage` for both customer accounts and the admin login. This is acceptable for a demo project only — never reuse this pattern for a real application handling real user data.
+- **No backend or database:** application data is stored locally in the browser and does not synchronise between devices.
+- **Demo authentication:** customer passwords are stored in plain text in localStorage. The admin password is also included in client-side JavaScript. Neither authentication flow provides real security.
+- **No real payment processing:** the checkout interface simulates order placement. Do not enter real payment information.
+- **No automatic email service:** reply actions open the user's default email application rather than sending messages from a server.
+- **Browser-specific data:** accounts, orders, messages, and custom products are limited to the browser where they were created.
 
----
+These limitations are intentional for this frontend demonstration. A real e-commerce application would require secure server-side authentication, database storage, payment-provider integration, and appropriate security controls.
+
+## Learning Objectives
+
+This project provided practical experience with:
+
+- Structuring multi-page websites with HTML and CSS.
+- Building responsive user interfaces.
+- Manipulating the DOM with JavaScript.
+- Working with arrays and modern JavaScript methods.
+- Managing application data with localStorage and sessionStorage.
+- Validating forms and handling user interactions.
+- Organising JavaScript into reusable modules.
+- Implementing shopping cart and checkout interface logic.
 
 ## Author
 
-**Christian Dearson Sokari (CDS)**
-200-level Computer Science student, University of Port Harcourt (UniPort)
-Built as a vanilla JavaScript capstone project ahead of transitioning to React.
+**Christian Sokari**
+
+Frontend Developer | HTML, CSS & JavaScript
+
+GitHub: [@CDS-hub01](https://github.com/CDS-hub01)
+
+---
+
+If you find this project useful, feel free to explore the repository and follow my progress as I continue developing my frontend skills.
